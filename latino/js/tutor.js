@@ -6,6 +6,7 @@ import { $, esc } from './ui.js';
 import { lexicon } from './vocab.js';
 import { tokenize } from './testo.js';
 import { chiamaJSON, modelloIA } from './ai.js';
+import { sbloccaAudio, parlaGuida, zittisciGuida } from './voce.js';
 
 import { ISTRUZIONI_TUTOR, SCHEMA_TUTOR, validaTurno, schedaForme, controlliGrammaticali, problemiTurno, correggiTurno } from './tutor-ia.js';
 
@@ -17,6 +18,33 @@ export const tutorSentenceId = () => T?.s.id;
 
 const md = (t) => esc(t).replace(/\*\*(.+?)\*\*/g, '<b lang="la">$1</b>');
 const MAX_STORIA = 40; // righe di dialogo ricordate per frase
+
+// ---------- domande a voce ----------
+const VOCE_KEY = 'amicolatino.guidaVoce';
+const voceOn = () => { try { return localStorage.getItem(VOCE_KEY) === '1'; } catch { return false; } };
+function mostraVoce() {
+  const b = $('guide-voce');
+  b.hidden = false;
+  b.setAttribute('aria-pressed', String(voceOn()));
+  b.textContent = voceOn() ? '🔊 A voce: sì' : '🔈 A voce: no';
+}
+let voceInit = false;
+function initVoce() {
+  if (voceInit) return;
+  voceInit = true;
+  $('guide-voce').addEventListener('click', () => {
+    const on = !voceOn();
+    try { localStorage.setItem(VOCE_KEY, on ? '1' : '0'); } catch { /* ignora */ }
+    mostraVoce();
+    if (on) { sbloccaAudio(); leggi(); } else zittisciGuida();
+  });
+}
+/** Legge riscontro e domanda del passo attuale. */
+function leggi() {
+  if (!T?.turno) return;
+  const r = T.turno;
+  parlaGuida([r.riscontro, r.domanda].filter(Boolean).join('. ')).catch(() => {});
+}
 
 /**
  * Avvia il dialogo sulla frase s. modo: 'aiuto' (bloccata) oppure 'controlla' (controllo della traduzione).
@@ -34,6 +62,9 @@ export async function startTutor(s, callbacks, modo = 'aiuto') {
   document.body.classList.add('guiding');
   $('guide-bar').hidden = false;
   $('guide-mode').textContent = '🧠 a dialogo con l\'IA';
+  initVoce();
+  mostraVoce();
+  if (voceOn()) sbloccaAudio();
   cb.refresh(s);
   $('guide-q').innerHTML = modo === 'controlla' ? 'Un momento: leggo la tua traduzione…' : 'Un momento: leggo la frase…';
   $('guide-fb').innerHTML = ''; $('guide-fb').className = 'guide-fb';
@@ -45,7 +76,7 @@ export async function startTutor(s, callbacks, modo = 'aiuto') {
       : it ? `ha già scritto una parte della traduzione («${it}») e si è bloccata: chiede aiuto`
         : 'ha chiesto aiuto su questa frase: comincia';
   const ok = await turno(azione);
-  if (!ok && T?.s === s && !T.turno) { const msg = T.errore; T = null; return { ok: false, msg }; }
+  if (!ok && T?.s === s && !T.turno) { const msg = T.errore; T = null; $('guide-voce').hidden = true; return { ok: false, msg }; }
   return { ok: !!T };
 }
 
@@ -53,6 +84,8 @@ export function stopTutor() {
   if (!T) return;
   const s = T.s;
   T = null;
+  zittisciGuida();
+  $('guide-voce').hidden = true;
   document.body.classList.remove('guiding');
   $('guide-bar').hidden = true;
   cb.refresh(s);
@@ -65,6 +98,7 @@ async function turno(azione) {
   const t0 = T;
   T.attesa = true;
   T.ultimo = azione;
+  if (voceOn()) { sbloccaAudio(); zittisciGuida(); } // nel momento del tocco: la risposta potrà essere letta
   attesa(true);
   const storia = T.storia.map((x) => `${x.chi}: ${x.testo}`).join('\n') || '(nessuno)';
   const user = `Frase: ${T.s.la}\n\nParole numerate e FORME (certe, dal vocabolario dell'app):\n${T.forme}\n\nTraduzione che Micol ha scritto nel riquadro (ora): ${T.s.it.trim() ? `«${T.s.it.trim()}»` : '(vuota)'}\n\nDialogo finora:\n${storia}\n\nUltima azione di Micol: ${azione}`;
@@ -95,6 +129,7 @@ async function turno(azione) {
   applicaSegni(r.segna);
   if (r.analisi.length) salvaAnalisi(r.analisi);
   mostra(r);
+  if (voceOn()) leggi();
   cb.save();
   return true;
 }
@@ -120,7 +155,8 @@ function mostra(r) {
   }
   const opz = r.opzioni.map((o, i) => `<button type="button" class="chip-btn" data-t="opz" data-i="${i}">${md(o)}</button>`).join('');
   const scrivi = `<form class="tutor-scrivi" data-t-form><input type="text" id="tutor-input" maxlength="300" autocomplete="off" lang="it" placeholder="${r.tipo === 'scrivi' ? 'Scrivi qui la tua risposta' : 'Puoi anche scrivere una risposta o una domanda'}"><button type="submit" class="secondary" data-t="invia">Invia</button></form>`;
-  $('guide-btns').innerHTML = `${opz}${scrivi}${r.tipo === 'tocca' ? '<button type="button" class="secondary" data-t="finito">Ho analizzato tutto</button>' : ''}<button type="button" class="${r.tipo === 'traduci' ? 'primary' : 'secondary'}" data-t="controlla">✔︎ Controlla la mia traduzione</button><button type="button" class="secondary" data-t="capito">Non ho capito</button><button type="button" class="secondary" data-t="mostra">Mostrami</button><button type="button" class="ghost" data-t="esci">Esci</button>`;
+  const ripeti = voceOn() ? '<button type="button" class="secondary" data-t="ripeti">🔁 Ripeti</button>' : '';
+  $('guide-btns').innerHTML = `${opz}${ripeti}${scrivi}${r.tipo === 'tocca' ? '<button type="button" class="secondary" data-t="finito">Ho analizzato tutto</button>' : ''}<button type="button" class="${r.tipo === 'traduci' ? 'primary' : 'secondary'}" data-t="controlla">✔︎ Controlla la mia traduzione</button><button type="button" class="secondary" data-t="capito">Non ho capito</button><button type="button" class="secondary" data-t="mostra">Mostrami</button><button type="button" class="ghost" data-t="esci">Esci</button>`;
   $('guide-btns').querySelector('[data-t-form]').addEventListener('submit', (e) => { e.preventDefault(); invia(); });
   if (r.tipo === 'scrivi') $('tutor-input').focus({ preventScroll: true });
   if (r.tipo === 'traduci') cb.focusTranslation(T.s);
@@ -181,6 +217,7 @@ export function tutorClick(b) {
   if (!T) return;
   const t = b.dataset.t;
   if (t === 'esci') return stopTutor();
+  if (t === 'ripeti') { sbloccaAudio(); leggi(); return; }
   if (T.attesa || t === 'invia') return; // "Invia" passa dal modulo (anche con Invio da tastiera)
   if (t === 'opz') turno(`ha scelto «${T.turno.opzioni[Number(b.dataset.i)]}»`);
   else if (t === 'controlla') controlla();

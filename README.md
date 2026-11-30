@@ -121,6 +121,9 @@ aiuta con il vocabolario e l'analisi delle forme, ma **non traduce mai al posto 
   blocca (si riparte da lì), scrivere nella guida una risposta o una domanda, e toccare **✔︎ Controlla la mia traduzione**:
   l'IA indica un errore alla volta con una domanda, senza mai scrivere la traduzione giusta. Il dialogo resta salvato
   con la frase, così riaprendo la guida si riprende dal punto in cui si era.
+  Con **🔊 A voce** (nella barra della guida) le domande e i riscontri vengono anche letti ad alta voce con la voce di
+  Azure (o quella dell'iPad): l'italiano resta com'è, le parole latine seguono la pronuncia scolastica; **🔁 Ripeti** li
+  rilegge.
   Consigliato un modello come **gpt-4.1** (Azure OpenAI): ogni passo costa circa un centesimo.
 - **Intelligenza artificiale per la guida (facoltativa)** – con una chiave di **Gemini** (Google AI Studio, quota
   gratuita) o di **Azure OpenAI** (anche Azure for Students), la guida usa l'analisi dell'IA per verbo principale, soggetto,

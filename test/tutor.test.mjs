@@ -77,6 +77,12 @@ test('guida a dialogo nell\'app (IA simulata) e ritorno alle regole se l\'IA non
     assert.match(ultima(), /\[2\] insulae: insula.*genitivo singolare/, 'all\'IA arrivano le forme certe');
     assert.match(ultima(), /Possono essere soggetto di \[5\] est .*: \[4\] casa\. Nessun'altra parola/, 'e i controlli grammaticali');
     assert.match(ultima(), /\[0\] Prope è una preposizione \(regge accusativo\): \[1\] oram dipende da lei/);
+    // domande a voce: pulsante nella guida, l'italiano resta com'è e solo il latino segue la pronuncia scolastica
+    assert.ok(await page.locator('#guide-voce').isVisible());
+    assert.equal(await page.evaluate(async () => (await import('./js/voce.js')).parlatoGuida('Brava! Che caso è **puellae** in questa frase? Attenzione.')), 'Brava! Che caso è puelle in questa frase? Attenzione.');
+    await page.click('#guide-voce');
+    assert.equal(await page.getAttribute('#guide-voce', 'aria-pressed'), 'true');
+    await page.waitForSelector('#guide-btns [data-t="ripeti"]', { state: 'attached', timeout: 100 }).catch(() => {});
     await tap('est');
     await fb(/Sì, est è il verbo/);
     assert.match(ultima(), /Ultima azione di Micol: ha toccato \[5\] est/);
