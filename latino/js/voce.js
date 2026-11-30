@@ -197,6 +197,34 @@ export async function provaVoce(v) {
 }
 
 export { stop as stopAscolto };
+/** Da chiamare nel momento del tocco: l'audio che arriverà dopo (es. la domanda della guida) potrà partire. */
+export function sbloccaAudio() { unlock(); }
+
+/**
+ * Testo misto della guida (italiano con parole latine tra **…**): l'italiano resta com'è, solo il latino segue
+ * la pronuncia scolastica. Non viene salvato (ogni domanda è diversa).
+ */
+export function parlatoGuida(testo) {
+  return String(testo).replace(/\*\*(.+?)\*\*/g, (_, la) => pronuncia(la)).replace(/[*_✓✗]/g, '').replace(/\s+/g, ' ').trim();
+}
+let turnoVoce = 0;
+export async function parlaGuida(testo) {
+  const parlato = parlatoGuida(testo);
+  if (!parlato) return;
+  const mio = ++turnoVoce;
+  stop();
+  const v = loadVoce();
+  if (v.key && v.region && navigator.onLine) {
+    try {
+      const audio = await synthesize(parlato, v);
+      addUsage(parlato.length);
+      if (mio === turnoVoce) await play(audio, v.rate);
+      return;
+    } catch { /* si passa alla voce dell'iPad */ }
+  }
+  if (mio === turnoVoce && sysVoice.available()) sysVoice.speak(parlato, { rate: v.rate || 1 });
+}
+export function zittisciGuida() { turnoVoce++; stop(); }
 
 /** Se le regole di pronuncia sono cambiate, cancella l'audio salvato con quelle vecchie (una volta sola). */
 let puliziaFatta = false;

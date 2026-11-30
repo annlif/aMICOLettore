@@ -443,6 +443,8 @@ button.big-btn { border: 0; }
 .help-btn { margin-top: 6px; border: 0; background: none; color: var(--blue); font-weight: 700; font-size: 15px; padding: 6px 2px; }
 @media (prefers-color-scheme: dark) { .help-btn { color: #8FB8E8; } }
 .guiding .help-btn { visibility: hidden; }
+.guide-voce { margin-left: 6px; border: 1px solid var(--line); background: var(--bg); color: var(--text); border-radius: 999px; padding: 2px 10px; font-size: 13px; font-weight: 700; min-height: 30px; }
+.guide-voce[aria-pressed="true"] { background: var(--blue); color: #fff; border-color: var(--blue); }
 .help-row { display: flex; flex-wrap: wrap; gap: 6px; }
 .tutor-scrivi { display: flex; gap: 8px; flex-basis: 100%; }
 .tutor-scrivi input { flex: 1; min-width: 0; min-height: 46px; padding: 8px 12px; border-radius: 12px; border: 1px solid var(--line); background: var(--bg); color: var(--text); font: inherit; }
