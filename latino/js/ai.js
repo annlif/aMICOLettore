@@ -97,13 +97,15 @@ async function chiamaAzure(v, system, user, schema, nome, temperature, signal) {
   const base = azureBase(v.endpoint);
   if (!/^https:\/\/[^/]+\.[a-z]{2,}$/i.test(base) || base === location.origin) throw new Error('Azure OpenAI: l\'indirizzo della risorsa (Endpoint) non è valido: deve essere come https://nome-risorsa.openai.azure.com');
   const dep = v.deployment.trim();
+  // modelli "che ragionano" (gpt-5.x, o1/o3/o4): niente temperatura, ragionamento breve per rispondere in fretta
+  const ragiona = /^(gpt-5|o\d)/i.test(dep);
   const messages = [{ role: 'system', content: system }, { role: 'user', content: user }];
   const response_format = { type: 'json_schema', json_schema: { name: nome, strict: true, schema: jsonSchema(schema) } };
   // Prima l'indirizzo classico, poi quello nuovo "v1" (risorse Foundry); senza temperatura se il modello non la accetta.
-  const tentativi = [
-    { url: `${base}/openai/deployments/${encodeURIComponent(dep)}/chat/completions?api-version=2024-10-21`, body: { messages, temperature, response_format } },
-    { url: `${base}/openai/v1/chat/completions`, body: { model: dep, messages, temperature, response_format } },
-  ];
+  const extra = ragiona ? { reasoning_effort: 'low' } : { temperature };
+  const classico = { url: `${base}/openai/deployments/${encodeURIComponent(dep)}/chat/completions?api-version=${ragiona ? '2025-04-01-preview' : '2024-10-21'}`, body: { messages, ...extra, response_format } };
+  const nuovo = { url: `${base}/openai/v1/chat/completions`, body: { model: dep, messages, ...extra, response_format } };
+  const tentativi = ragiona ? [nuovo, classico] : [classico, nuovo];
   let res;
   for (let i = 0; i < tentativi.length; i++) {
     const t = tentativi[i];
@@ -111,7 +113,7 @@ async function chiamaAzure(v, system, user, schema, nome, temperature, signal) {
     res = await invia(t.body);
     if (res.status === 400) {
       const err = await res.clone().text().catch(() => '');
-      if (/temperature/i.test(err)) { const { temperature: _t, ...senza } = t.body; res = await invia(senza); }
+      if (/temperature|reasoning_effort/i.test(err)) { const { temperature: _t, reasoning_effort: _r, ...senza } = t.body; res = await invia(senza); }
     }
     if (!(res.status === 404 || res.status === 405) || i === tentativi.length - 1) break;
   }
@@ -145,7 +147,7 @@ export async function chiamaJSON(system, user, schema, nome = 'risposta', temper
   if (!navigator.onLine) throw new Error('Senza internet l\'intelligenza artificiale non è disponibile.');
   const chi = v.provider === 'azure' ? 'Azure OpenAI' : 'Gemini';
   const ctrl = new AbortController();
-  const t = setTimeout(() => ctrl.abort(), 30000);
+  const t = setTimeout(() => ctrl.abort(), 60000);
   let text;
   try {
     text = v.provider === 'azure' ? await chiamaAzure(v, system, user, schema, nome, temperature, ctrl.signal) : await chiamaGemini(v, system, user, schema, temperature, ctrl.signal);
