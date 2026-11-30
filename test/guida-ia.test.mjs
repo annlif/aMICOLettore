@@ -235,3 +235,30 @@ test('IA che sbaglia (genitivo dentro il luogo, casa nome del predicato): la mor
     server.close();
   }
 });
+
+test('Azure OpenAI con gpt-5.x: indirizzo v1, ragionamento breve, niente temperatura', async () => {
+  const server = await startPagesServer(8079);
+  const browser = await chromium.launch();
+  const page = await browser.newPage();
+  const reqs = [];
+  try {
+    await page.route('https://prova.openai.azure.com/**', async (route) => {
+      reqs.push({ url: route.request().url(), body: route.request().postDataJSON() });
+      await route.fulfill({ status: 200, contentType: 'application/json', headers: { 'access-control-allow-origin': '*' }, body: JSON.stringify({ choices: [{ message: { content: JSON.stringify({ ...ANALISI, principale: { verbo: 2, tipo: 'verbale', nomePredicato: -1 }, soggetto: 0, complementi: [] }) } }] }) });
+    });
+    await page.goto('http://localhost:8079/aMICOLettore/latino/');
+    const ok = await page.evaluate(async () => {
+      localStorage.setItem('amicolatino.ia', JSON.stringify({ provider: 'azure', endpoint: 'https://prova.openai.azure.com', deployment: 'gpt-5.4', key: 'k', on: true }));
+      const { provaIA } = await import('./js/ai.js');
+      return provaIA();
+    });
+    assert.equal(ok, true);
+    assert.equal(reqs[0].url, 'https://prova.openai.azure.com/openai/v1/chat/completions');
+    assert.equal(reqs[0].body.model, 'gpt-5.4');
+    assert.equal(reqs[0].body.reasoning_effort, 'low');
+    assert.equal(reqs[0].body.temperature, undefined);
+  } finally {
+    await browser.close();
+    server.close();
+  }
+});
