@@ -1,0 +1,17 @@
+aMICOL – aMICOLettore e aMICOLatino
+Copyright 2026 Anna Lisa Ferrara
+
+Ideati e progettati da Anna Lisa Ferrara.
+https://github.com/annlif/aMICOLettore
+
+Chi riutilizza o modifica questo software deve mantenere questo avviso
+e citare l'autrice, come previsto dalla Licenza Apache 2.0 (file LICENSE).
+
+aMICOL™, aMICOLettore™ e aMICOLatino™, insieme ai relativi loghi, sono marchi di
+Anna Lisa Ferrara e non sono concessi dalla licenza (sezione 6 della Licenza
+Apache 2.0): le versioni modificate devono usare un nome e un logo diversi.
+
+Componenti di terze parti inclusi nella versione pubblicata:
+- pdf.js (Mozilla), Licenza Apache 2.0 – https://github.com/mozilla/pdf.js
+- Azure Cognitive Services Speech SDK (Microsoft), Licenza MIT –
+  https://github.com/microsoft/cognitive-services-speech-sdk-js

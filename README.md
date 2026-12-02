@@ -185,6 +185,15 @@ I significati sono scritti per aMICOLatino: dal dizionario Olivetti non viene co
 Prossime fasi (già previste nella navigazione, ma nascoste): **Regole**, **Esercizi**, **Quaderno**,
 riconoscimento del testo dei PDF scansionati.
 
+## Autrice e licenza
+
+**aMICOLettore** e **aMICOLatino** sono ideati e progettati da **Anna Lisa Ferrara**.
+
+Il codice è software libero con [Licenza Apache 2.0](LICENSE): chiunque può usarlo, modificarlo e
+ridistribuirlo, a condizione di **mantenere l'avviso [NOTICE](NOTICE) e citare l'autrice**.
+I nomi aMICOL™, aMICOLettore™ e aMICOLatino™ e i loghi restano marchi dell'autrice: le versioni
+modificate devono usare un nome e un logo diversi.
+
 ## Per chi sviluppa
 
 ```bash
@@ -201,5 +210,5 @@ npm start        # prepara dist/ e la apre su http://localhost:8080
 
 ---
 
-© 2026 Anna Lisa Ferrara. Tutti i diritti riservati.
+© 2026 Anna Lisa Ferrara · codice con [Licenza Apache 2.0](LICENSE) (vedi [NOTICE](NOTICE)).
 aMICOL™, aMICOLettore™ e aMICOLatino™ sono marchi di Anna Lisa Ferrara.
