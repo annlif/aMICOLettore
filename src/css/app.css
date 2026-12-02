@@ -113,6 +113,11 @@ svg { flex: none; }
 .lib-del { border: 0; border-left: 1px solid var(--line); background: none; width: 64px; color: var(--muted); }
 .lib-del svg { width: 24px; height: 24px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
 
+.credits { margin-top: 40px; padding-top: 16px; border-top: 1px solid var(--line); color: var(--muted); font-size: 15px; text-align: center; }
+.credits p { margin: 4px 0; }
+.credits a, .sheet .help a { color: var(--blue); }
+@media (prefers-color-scheme: dark) { .credits a, .sheet .help a { color: #8FB8E8; } }
+
 /* ---------- lettura ---------- */
 #view-reader { padding-bottom: calc(150px + env(safe-area-inset-bottom)); }
 .doc-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px 16px; margin-bottom: 14px; }

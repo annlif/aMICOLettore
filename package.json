@@ -2,6 +2,8 @@
   "name": "amicolettore",
   "version": "1.0.0",
   "private": true,
+  "license": "Apache-2.0",
+  "author": "Anna Lisa Ferrara",
   "description": "aMICOLettore – lettore di PDF ad alta voce con le voci neurali di Azure Speech",
   "type": "module",
   "scripts": {
