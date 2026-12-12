@@ -118,10 +118,23 @@ export function cleanVersion(pages) {
     const shortTitle = l.length <= 50 && !/[,.;:?!]/.test(l) && /^\p{Lu}/u.test(next);
     const allCaps = /\p{Lu}{3}/u.test(l) && !/\p{Ll}/u.test(l);
     if (italianScore(l) >= 0.2 || /^\(.*\)$/.test(l) || allCaps || shortTitle) { notes.push(lines.shift()); continue; }
+    // continuazione di una consegna in italiano andata a capo ("… quanto siano / rare le amicizie sincere.")
+    const prev = notes[notes.length - 1];
+    if (prev && italianScore(prev) >= 0.2 && !/[.!?:»”]$/.test(prev) && /^\p{Ll}/u.test(l)) { notes.push(lines.shift()); continue; }
     break;
   }
-  // righe finali di contorno: "(Cesare, De bello Gallico)", "(da Fedro)"
-  while (lines.length > 1 && (/^\(.*\)$/.test(lines[lines.length - 1]) || italianScore(lines[lines.length - 1]) >= 0.3)) notes.push(lines.pop());
+  // righe finali di contorno: "(Cesare, De bello Gallico)", "(da Fedro)" e le note a piè di pagina
+  // (glosse con le virgolette italiane “…”, non « » dei dialoghi latini; "1. Socrates: “Socrate”, nom.", "4. implēre: regge l'abl.", righe con il solo numero "2.")
+  const finale = (l) => /^\(.*\)(\s+\d{1,2}\.)?$/.test(l) || italianScore(l) >= 0.3 || /^\d{1,2}\.(\s|$)/.test(l) ||
+    /^[\p{L}ā-ūĀ-Ū]+(\s[\p{L}ā-ū]+){0,3}\s?:\s*[“"(]/u.test(l) || /\b(nom|gen|dat|acc|abl|voc|sott|cfr|lett)\.$/.test(l);
+  const fondo = [];
+  while (lines.length > 1 && finale(lines[lines.length - 1])) fondo.unshift(lines.pop());
+  for (const l of fondo) { // "1." da solo + la riga della nota
+    const ultima = notes[notes.length - 1];
+    if (ultima && /^\d{1,2}\.$/.test(ultima)) notes[notes.length - 1] = `${ultima} ${l}`;
+    else if (/^\(.*\)\s+\d{1,2}\.$/.test(l)) notes.push(...l.split(/\s+(?=\d{1,2}\.$)/));
+    else notes.push(l);
+  }
 
   // unisci le righe: parole divise a capo con il trattino
   let latin = '';
@@ -131,6 +144,10 @@ export function cleanVersion(pages) {
     else latin += ' ' + l;
   }
   const titleGuess = notes.find((n) => n.length >= 3 && n.length <= 70 && !/^\(.*\)$/.test(n) && !/^(versione|esercizio|brano|traduci)\b/i.test(n)) || null;
+  latin = latin
+    .replace(/[¹²³⁴⁵⁶⁷⁸⁹⁰]+/g, '') // richiami di nota in apice
+    .replace(/(?<=\p{Ll})\s?\d{1,2}(?=\s*[,.;:!?»”)]|\s+\p{Ll})/gu, '') // richiami di nota come cifre ("Socrates1,", "cur3 parvam")
+    .replace(/\s+([,.;:!?»”)])/g, '$1');
   return { latin: latin.replace(/\s+/g, ' ').trim(), notes, titleGuess };
 }
 
