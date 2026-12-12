@@ -127,3 +127,13 @@ test('versioni: PDF → frasi → traduzione salvata', async () => {
     server.close();
   }
 });
+
+test('pagina di libro: consegna su due righe, richiami e note a piè di pagina separati dal latino', () => {
+  const r = cleanVersion([{ lines: ['Le amicizie vere sono rare', 'Un’arguta risposta del filosofo ateniese Socrate mette a tacere un impiccione e', 'sottolinea quanto siano rare le amicizie sincere.',
+    'Saepe dicunt pueri et viri: «Amicus tuus sum!», sed rari sunt veri et fidi amici. Audite praeceptum clari', 'philosophi. Socrates¹, vir magnae sapientiae, parvam et modestam casam habet. Olim2 amicus interpellat',
+    'philosophum: «Clarus philosophus es: cur 3 parvam casam habes?». Socrates respondet.', '(da Fedro) 1.', 'Socrates: “Socrate”, nom.', '2.', 'Olim: “Un giorno”.', '3. cur: “perché?”.', '4. implēre: regge l’abl.'] }]);
+  assert.equal(r.latin, 'Saepe dicunt pueri et viri: «Amicus tuus sum!», sed rari sunt veri et fidi amici. Audite praeceptum clari philosophi. Socrates, vir magnae sapientiae, parvam et modestam casam habet. Olim amicus interpellat philosophum: «Clarus philosophus es: cur parvam casam habes?». Socrates respondet.');
+  assert.equal(r.titleGuess, 'Le amicizie vere sono rare');
+  assert.deepEqual(r.notes.slice(3), ['(da Fedro)', '1. Socrates: “Socrate”, nom.', '2. Olim: “Un giorno”.', '3. cur: “perché?”.', '4. implēre: regge l’abl.']);
+  assert.equal(r.notes[2], 'sottolinea quanto siano rare le amicizie sincere.');
+});
