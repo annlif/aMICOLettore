@@ -2700,3 +2700,110 @@ os, ossis, n. | n | osso | | Canis os rodit. – Il cane rode un osso. | id=osso
 frons, frondis, f. | n | fronda; foglia; chioma degli alberi | | Frondes arborum virent. – Le fronde degli alberi verdeggiano. | id=fronda
 Idus, Iduum, f. pl. | n | Idi (il 13 o il 15 del mese) | | Idibus Martiis Caesar occisus est. – Alle Idi di marzo Cesare fu ucciso. | pl
 artus, artuum, m. pl. | n | arti; membra | | Artus frigore rigent. – Le membra sono intirizzite dal freddo. | pl
+
+# Seconda declinazione: aggiunte (confrontate con l'Olivetti)
+#! stato=controllata
+angulus, anguli, m. | n | angolo; cantuccio | | In angulo horti sedet. – Siede in un angolo dell'orto.
+anulus, anuli, m. | n | anello | | Anulum aureum gerit. – Porta un anello d'oro.
+avunculus, avunculi, m. | n | zio (materno) | | Avunculus puerum docet. – Lo zio istruisce il ragazzo.
+calamus, calami, m. | n | canna; penna (per scrivere) | | Calamo scribit. – Scrive con la penna.
+carrus, carri, m. | n | carro | | Carri frumentum portant. – I carri trasportano il frumento.
+chorus, chori, m. | n | coro; danza in coro | | Puellae chorum ducunt. – Le fanciulle guidano la danza.
+circus, circi, m. | n | circo; cerchio | | Populus in circo spectat. – Il popolo assiste nel circo.
+coquus, coqui, m. | n | cuoco | | Coquus cenam parat. – Il cuoco prepara la cena.
+cumulus, cumuli, m. | n | mucchio; cumulo | | Cumulus saxorum. – Un mucchio di sassi.
+discus, disci, m. | n | disco | | Pueri disco ludunt. – I ragazzi giocano con il disco.
+dolus, doli, m. | n | inganno; astuzia | | Dolo hostes vincunt. – Vincono i nemici con l'inganno.
+erus, eri, m. | n | padrone | | Servus erum timet. – Il servo teme il padrone.
+filiolus, filioli, m. | n | figlioletto | | Mater filiolum amat. – La madre ama il figlioletto.
+fundus, fundi, m. | n | fondo; podere | | Agricola fundum colit. – Il contadino coltiva il podere.
+hamus, hami, m. | n | amo | | Piscator hamo pisces capit. – Il pescatore prende i pesci con l'amo.
+lacertus, lacerti, m. | n | braccio; muscolo | | Lacertis validis remigat. – Rema con braccia robuste.
+libellus, libelli, m. | n | libretto; scritto | | Poeta libellum legit. – Il poeta legge un libretto.
+loculus, loculi, m. | n | cassetta; scompartimento | | Nummos in loculo servat. – Conserva le monete nella cassetta.
+nodus, nodi, m. | n | nodo | | Nodum solvit. – Scioglie il nodo.
+patruus, patrui, m. | n | zio (paterno) | | Patruus nepotem visitat. – Lo zio fa visita al nipote.
+pullus, pulli, m. | n | piccolo (di animale); pulcino | | Gallina pullos servat. – La gallina protegge i pulcini.
+pugnus, pugni, m. | n | pugno | | Pugnis pugnant. – Combattono a pugni.
+puerulus, pueruli, m. | n | fanciullo; bambino; schiavetto | | Puerulus in via ludit. – Il fanciullo gioca per strada.
+radius, radii, m. | n | raggio; bastoncino | | Radii solis terram calefaciunt. – I raggi del sole riscaldano la terra.
+saccus, sacci, m. | n | sacco | | Saccum frumenti portat. – Porta un sacco di frumento.
+sagittarius, sagittarii, m. | n | arciere | | Sagittarii sagittas iaciunt. – Gli arcieri scagliano frecce.
+servulus, servuli, m. | n | schiavetto; giovane servo | | Servulus aquam portat. – Lo schiavetto porta l'acqua.
+stomachus, stomachi, m. | n | stomaco; irritazione; cattivo umore; gusto | | Cibus stomachum gravat. – Il cibo appesantisce lo stomaco.
+sulcus, sulci, m. | n | solco | | Agricola sulcos ducit. – Il contadino traccia i solchi.
+truncus, trunci, m. | n | tronco | | Truncus arboris. – Il tronco dell'albero.
+vilicus, vilici, m. | n | fattore; amministratore della villa | | Vilicus servos regit. – Il fattore dirige i servi.
+nimbus, nimbi, m. | n | nembo; nube di pioggia | | Nimbus caelum obscurat. – Il nembo oscura il cielo.
+hortulus, hortuli, m. | n | giardinetto; piccolo orto | | Anus hortulum colit. – La vecchia coltiva il giardinetto.
+rivulus, rivuli, m. | n | ruscelletto | | Rivulus per prata fluit. – Il ruscelletto scorre per i prati.
+agellus, agelli, m. | n | campicello | | Agricola agellum arat. – Il contadino ara il campicello.
+cultellus, cultelli, m. | n | coltellino | | Cultello panem secat. – Taglia il pane con il coltellino.
+amiculus, amiculi, m. | n | amichetto; caro amico | | Amiculum salutat. – Saluta l'amichetto.
+adulescentulus, adulescentuli, m. | n | giovanetto; ragazzo | | Adulescentulus magistrum audit. – Il giovanetto ascolta il maestro.
+mendicus, mendici, m. | n | mendicante | | Mendicus cibum rogat. – Il mendicante chiede cibo.
+oppidanus, oppidani, m. | n | abitante della città | | Oppidani portas claudunt. – Gli abitanti della città chiudono le porte.
+culter, cultri, m. | n | coltello | | Culter acutus est. – Il coltello è affilato.
+signifer, signiferi, m. | n | portainsegna; alfiere | | Signifer aquilam portat. – Il portainsegna porta l'aquila.
+armiger, armigeri, m. | n | scudiero; armigero | | Armiger scutum portat. – Lo scudiero porta lo scudo.
+baculum, baculi, n. | n | bastone | | Senex baculo nititur. – Il vecchio si appoggia al bastone.
+cerebrum, cerebri, n. | n | cervello | | Cerebrum in capite est. – Il cervello è nella testa.
+cubiculum, cubiculi, n. | n | camera da letto; stanza | | Puer in cubiculo dormit. – Il ragazzo dorme nella camera.
+dolium, dolii, n. | n | orcio; botte | | Vinum in dolio est. – Il vino è nella botte.
+fanum, fani, n. | n | santuario; tempio | | Fanum deae aedificant. – Costruiscono un santuario alla dea.
+fretum, freti, n. | n | stretto (di mare) | | Fretum navigant. – Navigano lo stretto.
+granum, grani, n. | n | chicco; granello | | Formica granum portat. – La formica porta un chicco.
+iurgium, iurgii, n. | n | litigio; contesa | | Iurgium inter vicinos est. – C'è un litigio tra i vicini.
+labrum, labri, n. | n | labbro; orlo | | Labra movet. – Muove le labbra.
+plaustrum, plaustri, n. | n | carro (da trasporto) | | Boves plaustrum trahunt. – I buoi trainano il carro.
+praedium, praedii, n. | n | podere; tenuta | | Dominus praedium visitat. – Il padrone visita la tenuta.
+sagum, sagi, n. | n | mantello (militare) | | Miles sagum induit. – Il soldato indossa il mantello.
+scamnum, scamni, n. | n | sgabello; panca | | In scamno sedet. – Siede sulla panca.
+spectaculum, spectaculi, n. | n | spettacolo | | Populus spectaculo delectatur. – Il popolo si diverte allo spettacolo.
+tabernaculum, tabernaculi, n. | n | tenda; dimora | | Dux in tabernaculo est. – Il comandante è nella tenda.
+velum, veli, n. | n | vela; velo | | Nautae vela dant. – I marinai spiegano le vele.
+vestibulum, vestibuli, n. | n | vestibolo; ingresso | | Servus in vestibulo exspectat. – Il servo aspetta nell'ingresso.
+candelabrum, candelabri, n. | n | candeliere; candelabro | | Candelabrum aureum. – Un candelabro d'oro.
+cingulum, cinguli, n. | n | cintura | | Cingulum gladium tenet. – La cintura regge la spada.
+dorsum, dorsi, n. | n | dorso; schiena | | Asinus onus dorso portat. – L'asino porta il carico sul dorso.
+filum, fili, n. | n | filo | | Filum tenue. – Un filo sottile.
+flagellum, flagelli, n. | n | frusta; flagello | | Dominus flagello servum verberat. – Il padrone percuote il servo con la frusta.
+frenum, freni, n. | n | freno; morso | | Eques frenum tenet. – Il cavaliere tiene il freno.
+horologium, horologii, n. | n | orologio | | Horologium in foro est. – L'orologio è nel foro.
+instrumentum, instrumenti, n. | n | strumento; attrezzo | | Instrumenta agricolae. – Gli attrezzi del contadino.
+momentum, momenti, n. | n | momento; importanza | | Res magni momenti est. – È una cosa di grande importanza.
+palatium, palatii, n. | n | palazzo | | Imperator in palatio habitat. – L'imperatore abita nel palazzo.
+patrocinium, patrocinii, n. | n | patrocinio; protezione | | Patrocinium clientium. – La protezione dei clienti.
+pomarium, pomarii, n. | n | frutteto | | In pomario mala crescunt. – Nel frutteto crescono le mele.
+proverbium, proverbii, n. | n | proverbio | | Proverbium antiquum. – Un antico proverbio.
+sceptrum, sceptri, n. | n | scettro | | Rex sceptrum tenet. – Il re tiene lo scettro.
+solium, solii, n. | n | trono; seggio | | Rex in solio sedet. – Il re siede sul trono.
+unguentum, unguenti, n. | n | unguento; profumo | | Unguentum suave. – Un profumo soave.
+vadum, vadi, n. | n | guado; bassofondo | | Flumen vado transeunt. – Attraversano il fiume a guado.
+collegium, collegii, n. | n | collegio; associazione | | Collegium sacerdotum. – Il collegio dei sacerdoti.
+conubium, conubii, n. | n | matrimonio; nozze | | Conubium celebrant. – Celebrano le nozze.
+delubrum, delubri, n. | n | tempio; santuario | | Delubra deorum. – I templi degli dèi.
+domicilium, domicilii, n. | n | domicilio; dimora | | Domicilium mutat. – Cambia dimora.
+edictum, edicti, n. | n | editto; ordinanza | | Praetor edictum proponit. – Il pretore pubblica un editto.
+elementum, elementi, n. | n | elemento; principio | | Elementa litterarum. – I primi elementi delle lettere.
+fastigium, fastigii, n. | n | sommità; frontone | | Fastigium templi. – Il frontone del tempio.
+gymnasium, gymnasii, n. | n | palestra; ginnasio | | Iuvenes in gymnasio exercentur. – I giovani si esercitano in palestra.
+hospitium, hospitii, n. | n | ospitalità; alloggio | | Hospitio amicum accipit. – Accoglie l'amico con ospitalità.
+indicium, indicii, n. | n | indizio; segno; rivelazione | | Indicium coniurationis. – La rivelazione della congiura.
+mancipium, mancipii, n. | n | schiavo; proprietà | | Mancipia vendunt. – Vendono gli schiavi.
+ministerium, ministerii, n. | n | servizio; ufficio | | Ministerium servorum. – Il servizio degli schiavi.
+obsequium, obsequii, n. | n | condiscendenza; obbedienza | | Obsequium amicos parit. – La condiscendenza procura amici.
+opprobrium, opprobrii, n. | n | vergogna; disonore | | Opprobrium familiae. – Il disonore della famiglia.
+perfugium, perfugii, n. | n | rifugio; asilo | | Perfugium quaerunt. – Cercano rifugio.
+praeceptum, praecepti, n. | n | precetto; insegnamento; ordine | | Audite praeceptum clari philosophi. – Ascoltate l'insegnamento del famoso filosofo.
+receptaculum, receptaculi, n. | n | ricettacolo; rifugio | | Silva receptaculum ferarum est. – Il bosco è rifugio delle fiere.
+refugium, refugii, n. | n | rifugio | | Refugium in montibus. – Un rifugio sui monti.
+sacrum, sacri, n. | n | cosa sacra; sacrificio; rito | | Sacra faciunt. – Compiono sacrifici.
+servitium, servitii, n. | n | schiavitù; servitù | | Servitium grave. – Una dura schiavitù.
+suffragium, suffragii, n. | n | voto; suffragio | | Cives suffragia ferunt. – I cittadini votano.
+tugurium, tugurii, n. | n | capanna; tugurio | | Pastor in tugurio habitat. – Il pastore abita in una capanna.
+ludibrium, ludibrii, n. | n | scherno; zimbello | | Ludibrio est omnibus. – È lo zimbello di tutti.
+fragmentum, fragmenti, n. | n | frammento; pezzo | | Fragmenta panis. – I pezzi di pane.
+pallium, pallii, n. | n | mantello | | Philosophus pallium gerit. – Il filosofo indossa il mantello.
+stagnum, stagni, n. | n | stagno; palude | | Ranae in stagno vivunt. – Le rane vivono nello stagno.
+scrinium, scrinii, n. | n | cassetta (per libri e scritti) | | Libros in scrinio servat. – Conserva i libri nella cassetta.
